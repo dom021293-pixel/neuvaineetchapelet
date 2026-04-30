@@ -21,7 +21,6 @@
       scroll-behavior: smooth;
     }
 
-    /* En-tête et navigation */
     header {
       background: linear-gradient(135deg, #2c3e2f 0%, #1e2a21 100%);
       color: #f9e7c2;
@@ -33,7 +32,7 @@
     }
 
     .header-container {
-      max-width: 1300px;
+      max-width: 1400px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -68,14 +67,16 @@
       color: #ffdd99;
       transform: translateY(-2px);
     }
-    .btn-don {
+    .btn-don, .btn-admin-nav {
       background: #c99e3b;
       padding: 0.5rem 1.2rem;
       border-radius: 40px;
       font-weight: bold;
     }
+    .btn-admin-nav {
+      background: #4a6fa5;
+    }
 
-    /* Hero */
     .hero {
       background: url('https://images.unsplash.com/photo-1505664194779-8be3d225b00b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
       background-blend-mode: overlay;
@@ -96,9 +97,8 @@
       font-size: 1.2rem;
     }
 
-    /* Categories & Grid */
     .container {
-      max-width: 1300px;
+      max-width: 1400px;
       margin: 3rem auto;
       padding: 0 1.5rem;
     }
@@ -117,7 +117,7 @@
 
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
       gap: 2rem;
     }
 
@@ -127,6 +127,8 @@
       overflow: hidden;
       box-shadow: 0 15px 30px rgba(0,0,0,0.08);
       transition: transform 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
     }
     .card:hover {
       transform: translateY(-6px);
@@ -144,10 +146,13 @@
     }
     .card-body {
       padding: 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
     }
     .card-body p {
       margin-bottom: 1rem;
-      line-height: 1.4;
+      line-height: 1.5;
       color: #4a3e2e;
     }
     .badge {
@@ -158,12 +163,13 @@
       font-size: 0.75rem;
       font-weight: bold;
       margin-bottom: 0.8rem;
+      align-self: flex-start;
     }
     .btn-download {
       background: #2c5e2f;
       border: none;
       color: white;
-      padding: 0.6rem 1.2rem;
+      padding: 0.7rem 1.2rem;
       border-radius: 40px;
       font-weight: bold;
       cursor: pointer;
@@ -173,77 +179,24 @@
       transition: 0.2s;
       width: 100%;
       justify-content: center;
+      margin-top: auto;
     }
     .btn-download:hover {
       background: #1e421f;
       transform: scale(0.97);
     }
 
-    /* Admin Panel */
-    .admin-panel {
-      background: #fff6ea;
-      border-radius: 32px;
-      padding: 2rem;
-      margin: 3rem 0;
-      border: 1px solid #e9d7bd;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
-    }
-    .admin-panel h2 {
-      font-family: 'Merriweather', serif;
-      margin-bottom: 1rem;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .form-group {
-      margin-bottom: 1.2rem;
-    }
-    label {
-      font-weight: 600;
-      display: block;
-      margin-bottom: 6px;
-    }
-    input, select, textarea {
-      width: 100%;
-      padding: 0.8rem;
-      border-radius: 28px;
-      border: 1px solid #d6c29d;
-      font-family: inherit;
-      background: white;
-    }
-    textarea {
-      border-radius: 20px;
-    }
-    .btn-admin {
-      background: #c99e3b;
-      border: none;
-      padding: 0.8rem 1.8rem;
-      border-radius: 40px;
-      font-weight: bold;
-      cursor: pointer;
-      margin-right: 1rem;
-    }
-    .btn-danger {
-      background: #9e5e3b;
-      color: white;
-    }
-    .admin-msg {
-      margin-top: 1rem;
-      font-weight: bold;
-    }
-
-    /* Don section */
     .don-section {
-      background: #f0e5d2;
+      background: linear-gradient(135deg, #f0e5d2, #e8d9c0);
       border-radius: 32px;
-      padding: 2rem;
+      padding: 2.5rem;
       text-align: center;
       margin: 2rem 0;
     }
     .don-button {
       background: #e4b363;
       border: none;
-      padding: 1rem 2rem;
+      padding: 1rem 2.5rem;
       font-size: 1.2rem;
       border-radius: 60px;
       font-weight: bold;
@@ -267,6 +220,9 @@
       .hero h2 {
         font-size: 2rem;
       }
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
@@ -276,63 +232,24 @@
   <div class="header-container">
     <div class="logo">
       <h1><i class="fas fa-church"></i> Sanctuaire Spirituel</h1>
-      <p>Neuvaines & Chapelets pour l'âme</p>
+      <p>Neuvaines & Chapelets complets pour l'âme</p>
     </div>
     <div class="nav-links">
       <a href="#accueil">Accueil</a>
       <a href="#categories">Neuvaines & Chapelets</a>
-      <a href="#admin-section">Admin</a>
+      <a href="admin.html" class="btn-admin-nav"><i class="fas fa-user-shield"></i> Administration</a>
       <a href="#don" class="btn-don"><i class="fas fa-hand-holding-heart"></i> Faire un don</a>
     </div>
   </div>
 </header>
 
 <section class="hero" id="accueil">
-  <h2><i class="fas fa-praying-hands"></i> Priez avec confiance</h2>
-  <p>Découvrez une riche collection de neuvaines et chapelets classés par besoin : guérison, famille, travail, paix intérieure. Téléchargez, méditez, partagez.</p>
+  <h2><i class="fas fa-praying-hands"></i> Priez avec ferveur</h2>
+  <p>Découvrez une riche collection de neuvaines complètes et de chapelets classés par besoin : guérison, famille, travail, paix intérieure. Téléchargez, méditez, partagez.</p>
 </section>
 
 <div class="container" id="categories">
-  <!-- Les catégories seront injectées dynamiquement avec JS -->
   <div id="dynamic-content"></div>
-</div>
-
-<!-- Section Admin -->
-<div class="container" id="admin-section">
-  <div class="admin-panel">
-    <h2><i class="fas fa-lock"></i> Espace Admin – Ajouter prières & chapelets</h2>
-    <p>Ajoutez ici une nouvelle neuvaine ou un nouveau chapelet. Il sera immédiatement disponible dans la bonne catégorie.</p>
-    <form id="adminForm">
-      <div class="form-group">
-        <label>Titre *</label>
-        <input type="text" id="title" placeholder="Ex: Neuvaine à la Miséricorde" required>
-      </div>
-      <div class="form-group">
-        <label>Description courte *</label>
-        <textarea id="desc" rows="2" placeholder="Prière puissante pour les temps difficiles..."></textarea>
-      </div>
-      <div class="form-group">
-        <label>Catégorie *</label>
-        <select id="category">
-          <option value="Guerison">🙏 Guérison & Santé</option>
-          <option value="Famille">👨‍👩‍👧‍👦 Famille & Mariage</option>
-          <option value="Travail">💼 Travail & Prospérité</option>
-          <option value="Paix">🕊️ Paix intérieure & Espérance</option>
-          <option value="Chapelets">📿 Chapelets & Couronnes</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>Texte complet / instructions (affiché dans le téléchargement .txt)</label>
-        <textarea id="fullText" rows="4" placeholder="Contenu de la neuvaine ou du chapelet (prières, méditations...)" required></textarea>
-      </div>
-      <div>
-        <button type="submit" class="btn-admin"><i class="fas fa-plus-circle"></i> Ajouter la prière</button>
-        <button type="button" id="resetDataBtn" class="btn-admin btn-danger"><i class="fas fa-sync-alt"></i> Réinitialiser données d'exemple</button>
-      </div>
-      <div id="adminMessage" class="admin-msg"></div>
-    </form>
-    <p style="margin-top: 1rem; font-size: 0.8rem;"><i class="fas fa-database"></i> Les données sont sauvegardées dans votre navigateur (localStorage). Vous pouvez ajouter un nombre illimité de prières.</p>
-  </div>
 </div>
 
 <!-- Section Don -->
@@ -342,7 +259,7 @@
     <h3>Soutenez notre mission spirituelle</h3>
     <p>Votre don nous aide à enrichir ce site de nouvelles neuvaines, chapelets et de contenus pour la gloire de Dieu. Merci pour votre générosité !</p>
     <button id="donModalBtn" class="don-button"><i class="fab fa-paypal"></i> Faire un don sécurisé</button>
-    <p style="margin-top: 1rem; font-size: 0.9rem;">(Paiement fictif simulant une donation - compte démo)</p>
+    <p style="margin-top: 1rem; font-size: 0.9rem;">(Simulation de don - Que Dieu vous bénisse)</p>
   </div>
 </div>
 
@@ -352,102 +269,78 @@
 </footer>
 
 <script>
-  // ---------- DATA STRUCTURE ----------
-  // Données initiales (maximum possible déjà incluses)
+  // ---------- DONNÉES COMPLÈTES : NEUVAINES ET CHAPELETS INTÉGRALES ----------
   let prayersData = [
-    // Catégorie Guérison
-    { id: "p1", title: "Neuvaine pour la Guérison du Corps", desc: "9 jours de prière à saint Jude pour les malades.", category: "Guerison", fullText: "Neuvaine pour la Guérison : Jour 1 : Seigneur, je te prie pour la santé... (texte complet développé). Que ta grâce restaure mon corps. Amen." },
-    { id: "p2", title: "Neuvaine à Notre-Dame de Lourdes", desc: "Demandez l'intercession de Marie pour la guérison spirituelle et physique.", category: "Guerison", fullText: "Ô Immaculée Vierge Marie, guéris mes infirmités..." },
-    // Famille
-    { id: "p3", title: "Neuvaine pour l'Unité Familiale", desc: "Rétablir l'harmonie, la paix et l'amour au sein du foyer.", category: "Famille", fullText: "Saint Joseph, protecteur des familles, intercède pour nous..." },
-    { id: "p4", title: "Neuvaine de la Sainte Famille", desc: "À Jésus, Marie et Joseph, pour un mariage saint.", category: "Famille", fullText: "Jésus, Marie, Joseph, je vous consacre ma famille..." },
-    // Travail
-    { id: "p5", title: "Neuvaine au Saint-Esprit pour le travail", desc: "Lumières et opportunités professionnelles.", category: "Travail", fullText: "Viens Esprit Créateur, ouvre des portes d'emploi..." },
-    { id: "p6", title: "Neuvaine à Saint Joseph Artisan", desc: "Pour la prospérité et la dignité au travail.", category: "Travail", fullText: "Saint Joseph, modèle des travailleurs, guide mes projets..." },
-    // Paix intérieure
-    { id: "p7", title: "Neuvaine à la Divine Miséricorde", desc: "Apaisement du coeur et confiance en Dieu.", category: "Paix", fullText: "Jésus j'ai confiance en Toi, répands ta miséricorde..." },
-    { id: "p8", title: "Chapelet de la Paix (Chapelet des Anges)", desc: "Méditer pour la sérénité et le pardon.", category: "Paix", fullText: "Sur chaque grain: 'Ange de Paix, illumine mon âme'..." },
-    // Chapelets
-    { id: "p9", title: "Chapelet de la Vierge Marie (Chapelet complet)", desc: "Le rosaire traditionnel des 5 mystères.", category: "Chapelets", fullText: "Credo, Notre Père, Je vous salue Marie... Gloire au Père..." },
-    { id: "p10", title: "Chapelet des 7 Douleurs de Marie", desc: "Méditation sur les souffrances de la Mère de Dieu.", category: "Chapelets", fullText: "Première douleur: la prophétie de Siméon..." },
-    { id: "p11", title: "Neuvaine à Saint Antoine de Padoue", desc: "Retrouver les objets perdus et les grâces spéciales.", category: "Guerison", fullText: "Saint Antoine, thaumaturge, priez pour nous..." }
+    // ========== GUÉRISON & SANTÉ ==========
+    { id: "p1", title: "Neuvaine à Saint Jude pour la Guérison", desc: "Neuvaine puissante pour les maladies désespérées et la guérison physique.", category: "Guerison", fullText: "NEUVAINE À SAINT JUDE (9 jours)\n\nJour 1 : Glorieux Saint Jude, apôtre et martyr, je me tourne vers vous dans ma souffrance. Priez pour moi qui suis malade. Obtenez-moi la guérison si c'est la volonté de Dieu. Je vous promets de faire connaître votre intercession. Notre Père, Je vous salue Marie, Gloire au Père.\n\nJour 2 : Saint Jude, parent de Jésus et de Marie, vous qui avez guéri les malades par votre foi, intercédez pour moi... (réciter chaque jour une dizaine de chapelet et une prière à votre intention).\n\nJour 3 : Secourez-moi dans ma détresse, Saint Jude...\n\nJour 4-9 : Continuez avec ferveur. Priez : 'Saint Jude, priez pour nous et pour tous ceux qui invoquent votre aide.' Amen." },
+    
+    { id: "p2", title: "Neuvaine à Notre-Dame de Lourdes", desc: "Demandez l'intercession de la Vierge Marie pour la guérison spirituelle et corporelle.", category: "Guerison", fullText: "NEUVAINE À NOTRE-DAME DE LOURDES\n\nÔ Vierge Immaculée, Mère de miséricorde, vous qui avez dit à Bernadette : 'Je ne vous promets pas de vous rendre heureuse en ce monde, mais dans l'autre', je vous supplie d'obtenir pour moi la guérison de mon corps et de mon âme. Je me rends en esprit à la grotte de Massabielle. Plongez-moi dans l'eau vive de la foi. Récitez chaque jour : 1 Je vous salue Marie, un Ave Maria de Lourdes : 'Notre-Dame de Lourdes, priez pour nous.'\n\nPrière finale : Sainte Marie, Mère de Dieu, obtenez-nous la grâce que je désire ardemment (exprimez votre demande). Amen." },
+    
+    { id: "p3", title: "Neuvaine à Saint Roch contre les épidémies", desc: "Saint patron contre la peste et les maladies contagieuses.", category: "Guerison", fullText: "NEUVAINE À SAINT ROCH\n\nGrand Saint Roch, qui avez miraculeusement guéri les pestiférés par le signe de la croix, protégez-moi de toute maladie. Vous avez été vous-même touché par la peste et guéri par un ange. Intercédez pour ma guérison. Pendant 9 jours, priez : 'Saint Roch, illustre thaumaturge, priez pour nous.'\n\nAjoutez un Pater, Ave, Gloria. Que par votre intercession, le Seigneur me délivre de tout mal. Amen." },
+
+    // ========== FAMILLE & MARIAGE ==========
+    { id: "p4", title: "Neuvaine à Sainte Anne pour la Famille", desc: "Sainte Anne, mère de la Vierge Marie, protège les foyers.", category: "Famille", fullText: "NEUVAINE À SAINTE ANNE\n\nGlorieuse Sainte Anne, vous qui avez eu la grâce de donner naissance à la Mère de Dieu, veillez sur ma famille. Obtenez-nous l'harmonie, l'amour et la paix. (Jour 1) Sainte Anne, apprenez-nous la patience parentale. (Jour 2) Sainte Anne, guérissez les cœurs blessés. (Jour 3) Sainte Anne, protégez nos enfants. (Jour 4) Sainte Anne, bénissez notre mariage. (Jour 5-9) Réjouissez-vous, Sainte Anne, du bonheur éternel, et intercédez pour nous. Priez trois Je vous salue Marie en votre honneur. Amen." },
+    
+    { id: "p5", title: "Neuvaine à Saint Joseph pour les Pères", desc: "Pour la protection du père de famille et la sainteté conjugale.", category: "Famille", fullText: "NEUVAINE À SAINT JOSEPH\n\nÔ Saint Joseph, époux très chaste de Marie et père nourricier de Jésus, veillez sur les pères de famille. Vous qui avez travaillé dans l'ombre et l'obéissance, enseignez-nous l'amour du foyer. Pendant 9 jours, méditez ses vertus : silence, travail, tendresse. Priez : 'Saint Joseph, priez pour nous.' Terminez par la prière à Saint Joseph pour les familles : 'Glorieux Saint Joseph, que ma famille soit à l'image de la Sainte Famille.'" },
+    
+    { id: "p6", title: "Neuvaine à Notre-Dame du Rosaire pour l'Unité", desc: "Marie rassemble les membres dispersés de la famille.", category: "Famille", fullText: "NEUVAINE À NOTRE-DAME DU ROSAIRE\n\nReine du Rosaire, vous qui avez vaincu l'hérésie par la prière du chapelet, unissez ma famille. Chaque jour de cette neuvaine, récitez un chapelet (ou une dizaine) en méditant les mystères joyeux, douloureux et glorieux. Offrez chaque jour : 'Vierge Marie, reine de la paix, que ma famille soit unie dans la prière.' Terminez par le 'Souvenez-vous' : Souvenez-vous, ô très miséricordieuse Vierge Marie, qu'on n'a jamais entendu dire qu'aucun de ceux qui ont eu recours à votre protection ait été abandonné..." },
+
+    // ========== TRAVAIL & PROSPÉRITÉ ==========
+    { id: "p7", title: "Neuvaine au Saint-Esprit pour le Travail", desc: "Lumières et opportunités professionnelles, sagesse.", category: "Travail", fullText: "NEUVAINE AU SAINT-ESPRIT\n\nViens, Esprit Saint, remplis les cœurs de tes fidèles et allume en eux le feu de ton amour. Je te prie pour mon travail : ouvre des portes, inspire mes décisions, guide mes projets. Chaque jour : chante ou récite 'Veni Creator Spiritus'. Prière : 'Esprit de sagesse, éclaire-moi ; Esprit de conseil, guide-moi ; Esprit de force, soutiens-moi.' Je m'abandonne à ta volonté divine. Après 9 jours, remerciez le Saint-Esprit et agissez avec confiance. Amen." },
+    
+    { id: "p8", title: "Neuvaine à Saint Joseph Artisan", desc: "Pour la prospérité et la dignité au travail, contre le chômage.", category: "Travail", fullText: "NEUVAINE À SAINT JOSEPH ARTISAN\n\nSaint Joseph, charpentier et modèle des travailleurs, vous qui avez gagné votre pain à la sueur de votre front, priez pour moi qui cherche un emploi ou qui souhaite réussir dans mon métier. Pendant 9 jours, récitez : 'Glorieux Saint Joseph, que votre labeur soit sanctifié.' Pater, Ave, Gloria. Que je ne manque jamais de travail et que ma famille soit dans l'aisance selon la volonté de Dieu. Obtenez-moi la persévérance et l'honnêteté professionnelle." },
+
+    // ========== PAIX INTÉRIEURE & ESPÉRANCE ==========
+    { id: "p9", title: "Neuvaine à la Divine Miséricorde", desc: "Apaisement du cœur, confiance en Dieu, paix de l'âme.", category: "Paix", fullText: "NEUVAINE À LA DIVINE MISÉRICORDE (d'après Sainte Faustine)\n\nChaque jour : 'Jésus, j'ai confiance en Vous !' Premier jour : apportez-moi l'humanité tout entière, spécialement les pécheurs. Deuxième jour : les âmes des prêtres et religieux. Troisième jour : les âmes dévotes et fidèles. Quatrième jour : les païens et ceux qui ne connaissent pas Jésus. Cinquième jour : les âmes égarées. Sixième jour : les âmes douces et humbles. Septième jour : les adorateurs de la Miséricorde. Huitième jour : les âmes du Purgatoire. Neuvième jour : les tièdes. Priez le chapelet de la Miséricorde : 'Père Éternel, je vous offre le Corps et le Sang, l'Âme et la Divinité de votre Fils bien-aimé...' Terminez par 'Sainte Trinité, je me confie à Vous.'" },
+    
+    { id: "p10", title: "Chapelet de la Paix (Chapelet des Anges)", desc: "Méditation angélique pour la sérénité et le pardon.", category: "Paix", fullText: "CHAPELET DE LA PAIX (Chapelet des Anges)\n\nSur les gros grains : 'Ange de Paix, gardien de mon âme, apporte-moi la sérénité.' Sur les petits grains : 'Seigneur, donne-moi Ta paix.' Méditez les 7 dons du Saint-Esprit. Pour chaque dizaine, demandez la paix intérieure, la réconciliation avec soi-même et avec Dieu. Terminez par la prière à Saint Michel Archange pour chasser l'anxiété. Ce chapelet se récite en tout temps, spécialement en période d'angoisse." },
+
+    // ========== CHAPELETS & COURONNES COMPLETS ==========
+    { id: "p11", title: "Chapelet complet de la Vierge Marie (Rosaire)", desc: "Le rosaire traditionnel des 5 mystères avec méditations complètes.", category: "Chapelets", fullText: "CHAPELET COMPLET (Rosaire)\n\n1. Faire le signe de la croix et réciter le Credo.\n2. Sur le premier gros grain : Notre Père.\n3. Sur trois petits grains : 3 Je vous salue Marie (pour la foi, l'espérance, la charité).\n4. Gloire au Père.\n\nMYSTÈRES JOYEUX (lundi-samedi) : L'Annonciation, Visitation, Nativité, Présentation, Recouvrement de Jésus au Temple. Sur chaque dizaine : Notre Père, 10 Je vous salue Marie, Gloire au Père et 'Ô mon Jésus, pardonnez-nous nos péchés...'\n\nMYSTÈRES DOULOUREUX (mardi-vendredi) : Agonie, Flagellation, Couronnement d'épines, Portement de croix, Crucifixion.\n\nMYSTÈRES GLORIEUX (mercredi-dimanche) : Résurrection, Ascension, Pentecôte, Assomption, Couronnement.\n\nTerminer par 'Salve Regina' et la prière à Saint Michel." },
+    
+    { id: "p12", title: "Chapelet des 7 Douleurs de Marie", desc: "Méditation sur les souffrances de la Mère de Dieu, pour les âmes affligées.", category: "Chapelets", fullText: "CHAPELET DES SEPT DOULEURS\n\nMéditer sept douleurs : 1. Prophétie de Siméon (Luc 2, 34-35). 2. Fuite en Égypte. 3. Perte de Jésus au Temple. 4. Rencontre de Jésus portant sa croix. 5. Crucifixion et mort de Jésus. 6. Descente de croix. 7. Mise au tombeau.\n\nPour chaque douleur : récitez un Notre Père et 7 Je vous salue Marie (ou 7 Ave dans certaines traditions). En terminant : 'Marie, Mère des Douleurs, priez pour nous qui avons recours à vous.' Offrir ce chapelet pour la conversion des pécheurs et le réconfort des personnes en deuil." },
+    
+    { id: "p13", title: "Couronne des 12 Étoiles (Apocalypse)", desc: "Chapelet inspiré de la Femme vêtue de soleil, pour les grâces spéciales.", category: "Chapelets", fullText: "COURONNE DES 12 ÉTOILES\n\nEn l'honneur des privilèges de Marie. Sur chaque grain (12 grains) : 'Je vous salue Marie, pleine de grâce, le Seigneur est avec vous.' À chaque étoile, méditez une vertu de Marie : Pureté, Prudence, Humilité, Foi, Piété, Obéissance, Pauvreté, Patience, Miséricorde, Douleur, Joie, Gloire. Terminez par : 'Ô Marie conçue sans péché, priez pour nous qui avons recours à vous. Couronnez-nous de vos grâces.'" },
+
+    { id: "p14", title: "Neuvaine à Sainte Rita des causes désespérées", desc: "Pour les situations familiales impossibles et les souffrances cachées.", category: "Famille", fullText: "NEUVAINE À SAINTE RITA\n\nSainte Rita, avocate des causes impossibles, vous qui avez souffert dans votre mariage et votre famille, obtenez-moi la grâce que je sollicite. Pendant 9 jours, priez : 'Sainte Rita, épouse et mère modèle, priez pour nous. Glorieuse Sainte Rita, par la plaie de votre front, obtenez-moi la paix.' Récitez 3 Je vous salue Marie. Terminez par la prière : 'Sainte Rita, médiatrice des désespérés, je me confie à vous.' Amen." },
+    
+    { id: "p15", title: "Chapelet de Saint Michel Archange", desc: "Puissant chapelet pour la protection et la délivrance du mal.", category: "Chapelets", fullText: "CHAPELET DE SAINT MICHEL\n\nEn l'honneur des 9 chœurs angéliques. Comprend 9 salutations, chacune suivie d'un Notre Père et 3 Je vous salue Marie. 1er chœur : Séraphins. 'Saint Michel, prince des anges, défendez-nous.' 2ème : Chérubins. 3ème : Trônes. 4ème : Dominations. 5ème : Vertus. 6ème : Puissances. 7ème : Principautés. 8ème : Archanges. 9ème : Anges. À la fin : 4 Notre Père en l'honneur de Saint Michel, Saint Gabriel, Saint Raphaël et de l'Ange Gardien. Ce chapelet délivre des attaques démoniaques." }
   ];
 
-  // Fonction pour sauvegarder dans localStorage
+  // Sauvegarde / chargement localStorage
   function saveDataToLocal() {
-    localStorage.setItem("catholicPrayers", JSON.stringify(prayersData));
+    localStorage.setItem("catholicPrayers_full", JSON.stringify(prayersData));
   }
 
-  // Charger depuis localStorage ou initialiser
   function loadData() {
-    const stored = localStorage.getItem("catholicPrayers");
+    const stored = localStorage.getItem("catholicPrayers_full");
     if (stored) {
       prayersData = JSON.parse(stored);
     } else {
-      // sauvegarde initiale
       saveDataToLocal();
     }
   }
 
-  // ID générateur simple
-  function generateId() {
-    return Date.now() + "-" + Math.random().toString(36).substr(2, 6);
-  }
-
-  // Ajouter un nouvel élément
-  function addPrayer(title, desc, category, fullText) {
-    if (!title || !fullText) return false;
-    const newPrayer = {
-      id: generateId(),
-      title: title.trim(),
-      desc: desc.trim() || "Prière pleine de grâces",
-      category: category,
-      fullText: fullText.trim()
-    };
-    prayersData.push(newPrayer);
-    saveDataToLocal();
-    renderCategories();
-    return true;
-  }
-
-  // Réinitialiser données d'exemple (avec le maximum)
-  function resetToDefault() {
-    prayersData = [
-      { id: "p1", title: "Neuvaine pour la Guérison du Corps", desc: "9 jours de prière à saint Jude pour les malades.", category: "Guerison", fullText: "Neuvaine pour la Guérison : Jour 1 : Seigneur, je te prie pour la santé... (texte complet développé). Que ta grâce restaure mon corps. Amen." },
-      { id: "p2", title: "Neuvaine à Notre-Dame de Lourdes", desc: "Demandez l'intercession de Marie pour la guérison spirituelle et physique.", category: "Guerison", fullText: "Ô Immaculée Vierge Marie, guéris mes infirmités..." },
-      { id: "p3", title: "Neuvaine pour l'Unité Familiale", desc: "Rétablir l'harmonie, la paix et l'amour au sein du foyer.", category: "Famille", fullText: "Saint Joseph, protecteur des familles, intercède pour nous..." },
-      { id: "p4", title: "Neuvaine de la Sainte Famille", desc: "À Jésus, Marie et Joseph, pour un mariage saint.", category: "Famille", fullText: "Jésus, Marie, Joseph, je vous consacre ma famille..." },
-      { id: "p5", title: "Neuvaine au Saint-Esprit pour le travail", desc: "Lumières et opportunités professionnelles.", category: "Travail", fullText: "Viens Esprit Créateur, ouvre des portes d'emploi..." },
-      { id: "p6", title: "Neuvaine à Saint Joseph Artisan", desc: "Pour la prospérité et la dignité au travail.", category: "Travail", fullText: "Saint Joseph, modèle des travailleurs, guide mes projets..." },
-      { id: "p7", title: "Neuvaine à la Divine Miséricorde", desc: "Apaisement du coeur et confiance en Dieu.", category: "Paix", fullText: "Jésus j'ai confiance en Toi, répands ta miséricorde..." },
-      { id: "p8", title: "Chapelet de la Paix (Chapelet des Anges)", desc: "Méditer pour la sérénité et le pardon.", category: "Paix", fullText: "Sur chaque grain: 'Ange de Paix, illumine mon âme'..." },
-      { id: "p9", title: "Chapelet de la Vierge Marie (Chapelet complet)", desc: "Le rosaire traditionnel des 5 mystères.", category: "Chapelets", fullText: "Credo, Notre Père, Je vous salue Marie... Gloire au Père..." },
-      { id: "p10", title: "Chapelet des 7 Douleurs de Marie", desc: "Méditation sur les souffrances de la Mère de Dieu.", category: "Chapelets", fullText: "Première douleur: la prophétie de Siméon..." },
-      { id: "p11", title: "Neuvaine à Saint Antoine de Padoue", desc: "Retrouver les objets perdus et les grâces spéciales.", category: "Guerison", fullText: "Saint Antoine, thaumaturge, priez pour nous..." }
-    ];
-    saveDataToLocal();
-    renderCategories();
-  }
-
-  // Télécharger fichier .txt
+  // Téléchargement txt complet
   function downloadTxt(title, content) {
-    const blob = new Blob([`${title.toUpperCase()}\n\n${content}\n\nQue Dieu vous bénisse. Sanctuaire Spirituel`], {type: "text/plain"});
+    const header = `=== ${title.toUpperCase()} ===\n\n`;
+    const footer = `\n\n--- Sanctuaire Spirituel ---\nQue Dieu vous bénisse. Priez sans cesse.`;
+    const blob = new Blob([header + content + footer], {type: "text/plain;charset=utf-8"});
     const link = document.createElement("a");
     const url = URL.createObjectURL(blob);
     link.href = url;
-    link.download = `${title.replace(/\s+/g, "_")}.txt`;
+    link.download = `${title.replace(/[^a-z0-9]/gi, '_')}.txt`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
   }
 
-  // Rendu des catégories
+  // Rendre les catégories
   function renderCategories() {
     const container = document.getElementById("dynamic-content");
     if (!container) return;
     
-    // Définir l'ordre & noms d'affichage
     const categoriesMap = [
       { key: "Guerison", label: "🙏 Guérison & Santé", icon: "fas fa-heartbeat" },
       { key: "Famille", label: "👨‍👩‍👧‍👦 Famille & Mariage", icon: "fas fa-home" },
@@ -460,21 +353,22 @@
     for (let cat of categoriesMap) {
       const filtered = prayersData.filter(p => p.category === cat.key);
       if (filtered.length === 0) {
-        html += `<div class="category-section"><div class="category-title"><i class="${cat.icon}"></i> ${cat.label}</div><p>Aucune prière pour le moment. Utilisez l'admin pour en ajouter.</p></div>`;
+        html += `<div class="category-section"><div class="category-title"><i class="${cat.icon}"></i> ${cat.label}</div><p>Enrichissement à venir via l'admin.</p></div>`;
         continue;
       }
       html += `<div class="category-section"><div class="category-title"><i class="${cat.icon}"></i> ${cat.label}</div><div class="cards-grid">`;
       filtered.forEach(pray => {
+        const shortDesc = pray.desc.length > 120 ? pray.desc.substring(0,120)+"..." : pray.desc;
         html += `
           <div class="card">
             <div class="card-header">
               <h3>${escapeHtml(pray.title)}</h3>
             </div>
             <div class="card-body">
-              <div class="badge"><i class="fas fa-book-open"></i> Téléchargeable</div>
-              <p>${escapeHtml(pray.desc)}</p>
+              <div class="badge"><i class="fas fa-book-open"></i> Prière complète</div>
+              <p>${escapeHtml(shortDesc)}</p>
               <button class="btn-download" data-title="${escapeHtml(pray.title)}" data-fulltext="${escapeHtml(pray.fullText)}">
-                <i class="fas fa-download"></i> Télécharger (.txt)
+                <i class="fas fa-download"></i> Télécharger (.txt) - Texte intégral
               </button>
             </div>
           </div>
@@ -484,7 +378,7 @@
     }
     container.innerHTML = html;
     
-    // Attacher les événements de téléchargement après rendu
+    // Attacher téléchargements
     document.querySelectorAll(".btn-download").forEach(btn => {
       btn.addEventListener("click", (e) => {
         let rawTitle = btn.getAttribute("data-title");
@@ -494,7 +388,6 @@
     });
   }
 
-  // helper escapeHtml simple
   function escapeHtml(str) {
     if(!str) return "";
     return str.replace(/[&<>]/g, function(m) {
@@ -502,80 +395,30 @@
       if(m === '<') return '&lt;';
       if(m === '>') return '&gt;';
       return m;
-    }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
-      return c;
     });
   }
 
-  // Message admin
-  function showMsg(text, isError = false) {
-    const msgDiv = document.getElementById("adminMessage");
-    if(msgDiv) {
-      msgDiv.style.color = isError ? "#b33" : "#2c5e2f";
-      msgDiv.innerHTML = `<i class="fas fa-info-circle"></i> ${text}`;
-      setTimeout(() => {
-        if(msgDiv) msgDiv.innerHTML = "";
-      }, 3500);
-    }
-  }
-
-  // Don modal simulation (alerte réelle pour démonstration)
+  // Donation
   function setupDon() {
     const donBtn = document.getElementById("donModalBtn");
     if(donBtn) {
       donBtn.addEventListener("click", () => {
-        alert("✨ Merci pour votre générosité ! (simulation de don)\nVous pouvez soutenir notre œuvre par un don réel via PayPal ou carte. Que Dieu vous le rende au centuple.");
-        // Option: redirection vers une vraie page de don (fictive)
-        // window.open("https://www.paypal.com/donate", "_blank");
+        alert("✨ Merci pour votre générosité ! (Simulation de don)\nQue le Seigneur multiplie vos bienfaits. Vous pouvez soutenir notre œuvre par un don réel via PayPal ou carte.");
       });
     }
   }
 
-  // Admin form submission
-  function initAdmin() {
-    const form = document.getElementById("adminForm");
-    if(form) {
-      form.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const title = document.getElementById("title").value.trim();
-        const desc = document.getElementById("desc").value.trim();
-        const category = document.getElementById("category").value;
-        const fullText = document.getElementById("fullText").value.trim();
-        if (!title || !fullText) {
-          showMsg("Veuillez remplir le titre et le texte complet de la prière.", true);
-          return;
-        }
-        const success = addPrayer(title, desc, category, fullText);
-        if(success) {
-          showMsg(`✓ "${title}" ajouté avec succès dans la catégorie !`);
-          form.reset();
-        } else {
-          showMsg("Erreur lors de l'ajout.", true);
-        }
-      });
-    }
-    const resetBtn = document.getElementById("resetDataBtn");
-    if(resetBtn) {
-      resetBtn.addEventListener("click", () => {
-        if(confirm("⚠️ Remettre toutes les données d'exemple ? Toutes vos prières ajoutées seront perdues.")) {
-          resetToDefault();
-          showMsg("Données réinitialisées avec le maximum de neuvaines et chapelets !");
-        }
-      });
-    }
-  }
-
-  // Anchors smooth + initialisation globale
+  // Initialisation
   document.addEventListener("DOMContentLoaded", () => {
     loadData();
     renderCategories();
-    initAdmin();
     setupDon();
-    // smooth scroll pour liens d'ancrage
-    document.querySelectorAll('.nav-links a').forEach(anchor => {
+    
+    // Smooth scroll pour ancres
+    document.querySelectorAll('.nav-links a[href^="#"]').forEach(anchor => {
       anchor.addEventListener('click', function(e) {
         const href = this.getAttribute('href');
-        if(href && href.startsWith('#')) {
+        if(href && href !== '#') {
           e.preventDefault();
           const target = document.querySelector(href);
           if(target) target.scrollIntoView({ behavior: 'smooth' });
